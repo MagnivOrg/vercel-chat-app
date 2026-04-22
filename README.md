@@ -29,7 +29,14 @@ cp .env.example .env.local
 OPENAI_API_KEY=your_key_here
 ```
 
-4. Start the app:
+4. Optional: add PromptLayer tracing credentials if you want OpenTelemetry traces exported to PromptLayer:
+
+```bash
+PROMPTLAYER_API_KEY=your_promptlayer_key_here
+OTEL_SERVICE_NAME=vercel-chat-app
+```
+
+5. Start the app:
 
 ```bash
 npm run dev
@@ -44,6 +51,15 @@ The scaffold uses the direct OpenAI provider from `@ai-sdk/openai` and defaults 
 ```bash
 OPENAI_MODEL=your_preferred_model
 ```
+
+## PromptLayer tracing
+
+This app can export Vercel AI SDK traces to PromptLayer using OpenTelemetry.
+
+- `PROMPTLAYER_API_KEY` enables OTLP trace export to PromptLayer
+- `OTEL_SERVICE_NAME` optionally overrides the service name shown in traces
+
+If `PROMPTLAYER_API_KEY` is not set, the app still runs normally and skips PromptLayer export.
 
 ## Useful scripts
 

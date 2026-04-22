@@ -6,6 +6,16 @@ const DEFAULT_MODEL = process.env.OPENAI_MODEL ?? "gpt-5";
 
 export const chatAgent = new ToolLoopAgent({
   model: openai(DEFAULT_MODEL),
+  experimental_telemetry: {
+    isEnabled: true,
+    recordInputs: true,
+    recordOutputs: true,
+    functionId: "chat-agent",
+    metadata: {
+      appArea: "support-chat",
+      route: "/api/chat",
+    },
+  },
   instructions: `You are Relay, a helpful product support assistant inside a demo chat app.
 
 Use the available tools whenever they match the user's request:
