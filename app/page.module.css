@@ -241,6 +241,29 @@
   letter-spacing: 0.08em;
 }
 
+.reasoningCard {
+  display: grid;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: rgba(21, 33, 29, 0.05);
+  border: 1px dashed rgba(21, 33, 29, 0.16);
+  color: var(--muted-foreground);
+}
+
+.reasoningCard summary {
+  cursor: pointer;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--foreground);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.reasoningCard p {
+  line-height: 1.6;
+}
+
 .toolList {
   display: grid;
   gap: 10px;

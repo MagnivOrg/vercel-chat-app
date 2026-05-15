@@ -1,11 +1,31 @@
-import { InferAgentUIMessage, ToolLoopAgent, tool } from "ai";
+import type { InferAgentUIMessage } from "ai";
+import { ToolLoopAgent, tool } from "ai";
 import { openai } from "@ai-sdk/openai";
 import { z } from "zod";
 
 const DEFAULT_MODEL = process.env.OPENAI_MODEL ?? "gpt-5";
+const openAIReasoningEffort = process.env.OPENAI_REASONING_EFFORT?.trim();
+const openAIReasoningSummary = process.env.OPENAI_REASONING_SUMMARY?.trim();
+
+function getOpenAIProviderOptions() {
+  const openaiOptions: Record<string, string> = {};
+
+  if (openAIReasoningEffort) {
+    openaiOptions.reasoningEffort = openAIReasoningEffort;
+  }
+
+  if (openAIReasoningSummary) {
+    openaiOptions.reasoningSummary = openAIReasoningSummary;
+  }
+
+  return Object.keys(openaiOptions).length > 0
+    ? { openai: openaiOptions }
+    : undefined;
+}
 
 export const chatAgent = new ToolLoopAgent({
   model: openai(DEFAULT_MODEL),
+  providerOptions: getOpenAIProviderOptions(),
   experimental_telemetry: {
     isEnabled: true,
     recordInputs: true,

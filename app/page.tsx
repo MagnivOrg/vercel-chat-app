@@ -139,6 +139,14 @@ export default function Home() {
                           </p>
                         ) : null;
 
+                      case "reasoning":
+                        return part.text ? (
+                          <details key={key} className={styles.reasoningCard}>
+                            <summary>Reasoning summary</summary>
+                            <p>{part.text}</p>
+                          </details>
+                        ) : null;
+
                       case "tool-lookupOrderStatus":
                         return (
                           <div key={key} className={styles.toolCard}>

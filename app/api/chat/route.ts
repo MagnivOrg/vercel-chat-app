@@ -2,6 +2,7 @@ import { createAgentUIStreamResponse } from "ai";
 import { chatAgent } from "@/lib/chat-agent";
 
 export const maxDuration = 30;
+const showReasoning = process.env.OPENAI_SHOW_REASONING === "true";
 
 export async function POST(request: Request) {
   if (!process.env.OPENAI_API_KEY) {
@@ -16,5 +17,6 @@ export async function POST(request: Request) {
   return createAgentUIStreamResponse({
     agent: chatAgent,
     uiMessages: messages,
+    sendReasoning: showReasoning,
   });
 }

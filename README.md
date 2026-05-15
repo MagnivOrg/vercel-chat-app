@@ -33,6 +33,7 @@ OPENAI_API_KEY=your_key_here
 
 ```bash
 PROMPTLAYER_API_KEY=your_promptlayer_key_here
+PROMPTLAYER_TRACE_URL=https://api.promptlayer.com/v1/traces
 OTEL_SERVICE_NAME=vercel-chat-app
 ```
 
@@ -52,11 +53,22 @@ The scaffold uses the direct OpenAI provider from `@ai-sdk/openai` and defaults 
 OPENAI_MODEL=your_preferred_model
 ```
 
+For OpenAI reasoning models, you can also pass reasoning options through env:
+
+```bash
+OPENAI_REASONING_EFFORT=low
+OPENAI_REASONING_SUMMARY=
+OPENAI_SHOW_REASONING=false
+```
+
+Set `OPENAI_REASONING_SUMMARY=auto` or `detailed` and `OPENAI_SHOW_REASONING=true` when you want reasoning summaries visible in the chat UI.
+
 ## PromptLayer tracing
 
 This app can export Vercel AI SDK traces to PromptLayer using OpenTelemetry.
 
 - `PROMPTLAYER_API_KEY` enables OTLP trace export to PromptLayer
+- `PROMPTLAYER_TRACE_URL` optionally overrides the OTLP trace endpoint; it defaults to `https://api.promptlayer.com/v1/traces`
 - `OTEL_SERVICE_NAME` optionally overrides the service name shown in traces
 
 If `PROMPTLAYER_API_KEY` is not set, the app still runs normally and skips PromptLayer export.
